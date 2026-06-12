@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# PyInstaller build artifacts
+build/
+dist/
+
+# Local config (real endpoints live here; use config/.env.example as template)
+config/.env
+
+# Backup files
+*.bak
+*.bk
+*.orig
+
+# Vendored third-party source (ttyd upstream, not part of this project)
+ttyd/
+
+# macOS / editor
+.DS_Store
+.claude/

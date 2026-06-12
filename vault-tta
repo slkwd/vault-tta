@@ -1,0 +1,4 @@
+#!/bin/bash
+# Launcher locale per VAULT-TTA (usa il virtualenv del progetto)
+cd /opt/vault-tta
+exec /opt/vault-tta/.venv/bin/python main.py

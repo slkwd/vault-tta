@@ -609,7 +609,14 @@ class SearchScreen(urwid.WidgetWrap):
         if len(self.suggest_walker) > 0 and isinstance(self.suggest_walker[0], SelectRow):
             self._enter_suggestions_focus()
             self._mark_suggestions(self.suggest_list.get_focus()[1] or 0)
-        self._set_message(f"Jumped to: {alias_title}")
+            self._set_message(f"Jumped to: {alias_title}")
+        else:
+            # nessun suggerimento per l'alias: il focus deve tornare all'input,
+            # altrimenti resta sulla lista vuota e la tastiera sembra morta
+            self.input.set_focus(True)
+            self.body_pile.focus_position = 2
+            self._mark_suggestions(-1)
+            self._set_message(f"Jumped to: {alias_title} (no matches, edit the search)")
 
     def _scroll_results(self, size, key):
         # il pannello RESULTS non è focalizzabile: scrolla la vista direttamente,
